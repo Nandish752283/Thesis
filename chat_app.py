@@ -1,7 +1,7 @@
 """
 chat_app.py
 
-A ChatGPT/Claude-style interface for your real tutor model. Pick a student
+A interface for your real tutor model. Pick a student
 from your dataset in the sidebar, start a "New chat" or reopen an old one,
 and talk to the tutor. Every reply comes from the real memory-augmented
 tutor (Groq + ChromaDB) with a small collapsible section under each answer
