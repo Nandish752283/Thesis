@@ -1,30 +1,4 @@
-# Experiment Pipeline — Research Code Behind the Thesis
 
-This folder is the actual research code: everything that generated the
-dataset, ran both tutor conditions, judged the results, and ran the
-Chapter 7 improvement-technique audits. It is separate from the two files
-one level up (`tutor_agent.py`, `chat_app.py`), which are the live
-Streamlit demo, not the experiment — see the root `README.md` for that.
-
-Every script here calls the real Groq API (no mocked or fabricated data).
-Every number quoted in the thesis traces back to a JSON file this folder
-produced.
-
-## How the pieces fit together
-
-Three model roles, kept deliberately separate so no model ever marks its
-own work (thesis Section 4.3 / 4.7.1):
-
-| Role | Model | Used by |
-|---|---|---|
-| Dataset generation | `gpt-oss-120b` | `generate_dataset.py` only |
-| Tutor (both conditions) | `gpt-oss-20b`, via Groq | `run_core_experiment.py`, `chapter7_topk_sweep.py`, `chapter7_subsample.py` |
-| Judge | `qwen/qwen3.8-27b` ("Qwen") | `judge_core.py`, and anything that imports `judge_pair` from it |
-
-All three model names, the shared Groq API key fallback, the system
-prompt, and the rate-limit retry wrapper live in one place: `common.py`.
-Every other script imports from it rather than redefining any of this, so
-there is exactly one place to change a model name or a retry setting.
 
 ## Setup
 
